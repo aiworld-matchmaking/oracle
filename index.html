@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de Clientes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: #053241;
+        }
+        
+        .client-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .client-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: #ebce7a;
+            color: #053241;
+            box-shadow: 0 4px 15px rgba(235, 206, 122, 0.4);
+        }
+        
+        .industry-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .search-box {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-full">
+
+
+    <div class="min-h-full py-8 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-40 h-40 mx-auto mb-6 flex items-center justify-center relative">
+                    <!-- Glow effect background -->
+                    <div class="absolute inset-0 bg-white/20 rounded-full blur-xl animate-pulse"></div>
+                    <div class="absolute inset-2 bg-white/10 rounded-full blur-lg"></div>
+                    <!-- Logo container with enhanced styling -->
+                    <div class="relative z-10 w-full h-full flex items-center justify-center bg-white/5 rounded-full border border-white/20 backdrop-blur-sm shadow-2xl">
+                        <img src="https://i.imgur.com/P6c9fpD.png" alt="Oracle Logo" class="w-4/5 h-4/5 object-contain drop-shadow-2xl" onerror="this.src=''; this.alt='Logo failed to load'; this.style.display='none';">
+                    </div>
+                </div>
+                <div class="text-white px-6 py-3 rounded-full inline-block mb-3 font-bold text-2xl" style="background: #ebce7a; color: #053241;">
+                    Matchmaking
+                </div>
+                <p class="text-white/80 text-lg">Connecting AI Builders and Buyers</p>
+
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="mb-8">
+                <div class="search-box rounded-xl p-4 mb-6">
+                    <input type="text" id="searchInput" placeholder="Buscar por empresa, solução ou indústria..." 
+                           class="w-full bg-transparent text-white placeholder-white/60 border-none outline-none text-lg">
+                </div>
+                
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button class="filter-btn active bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="all">
+                        Todos (17)
+                    </button>
+                    <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Healthcare">
+                        Healthcare (3)
+                    </button>
+                    <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Multi Industry">
+                        Multi Industry (11)
+                    </button>
+                    <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Industrial & Manufacturing">
+                        Industrial & Manufacturing (1)
+                    </button>
+                    <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium" data-filter="Retail">
+                        Retail (1)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clients Grid -->
+            <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pipefy -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://pipefy.com" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Pipefy</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">No/low-code Process Automation & AI Agents Platform</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Pipefy')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tractian -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Industrial & Manufacturing" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://tractian.com" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Tractian</a>
+                        <span class="industry-badge bg-orange-100 text-orange-800 rounded-full">Industrial & Manufacturing</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">AI Platform for Predictive Maintenance, combining cutting-edge technology and industrial knowledge</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Tractian')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sky.One -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="SMB and Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://skyone.solutions/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Sky.One</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Platform that provides cloud computing, integrated systems, organized data, cybersecurity, and AI agents</p>
+                    <div class="mb-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Customer Profile: SMB & Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Sky.One')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mutant -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://mutant.com.br" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Mutant</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Tech Platform for Digital Transformation & Omnichannel Customer Engagement</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Mutant')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nuvini -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="SMB and Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://nuvini.co/companies" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Nuvini</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Holding of SaaS companies: DataHub, Effecti, IPE Digital, LeadLovers, Mercos, Munddi, OnClick</p>
+                    <div class="mb-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Customer Profile: SMB & Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Nuvini')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Jumpad -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://jumpad.ai" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Jumpad</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Unified Intelligence Layer for AI Governance</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Jumpad')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- eLaw -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://elaw.com.br" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">eLaw</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Specialized ERP for Legal companies and departments</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('eLaw')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NSI (eComex) -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="SMB and Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://www.ecomex.com.br/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">NSI (eComex)</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Foreign trade solutions for import/export operations, customs compliance, logistics management</p>
+                    <div class="mb-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Customer Profile: SMB & Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('NSI (eComex)')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Softplan -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://softplan.com.br" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Softplan</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Specialized SaaS for Construction (Sienge), Legal Intelligence (Projuris), and Productivity (Checklist Fácil)</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Softplan')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doris -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Retail" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://doris.ai/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Doris</a>
+                        <span class="industry-badge bg-pink-100 text-pink-800 rounded-full">Retail</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">AI-powered platform that provides virtual try-on (VTO) solutions for retailers and customers</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Doris')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AmadeusAI -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://amadeus-ai.com/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">AmadeusAI</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">AI Consulting (Strategy, Architecture, Development, Governance)</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('AmadeusAI')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portal Telemedicina -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Healthcare" data-profile="SMB and Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://portaltelemedicina.com.br" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Portal Telemedicina</a>
+                        <span class="industry-badge bg-red-100 text-red-800 rounded-full">Healthcare</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Specialized platform for telemedicine</p>
+                    <div class="mb-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Customer Profile: SMB & Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Portal Telemedicina')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Biofy -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Healthcare" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://biofy.tech/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Biofy</a>
+                        <span class="industry-badge bg-red-100 text-red-800 rounded-full">Healthcare</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">AI Software Factory with proven experience in biotechnology</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Biofy')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sofya -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Healthcare" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://sofya.ai" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Sofya</a>
+                        <span class="industry-badge bg-red-100 text-red-800 rounded-full">Healthcare</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Specialized LLM for Healthcare</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('Sofya')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- T-Group (Confi) -->
+                <div class="client-card bg-white/95 backdrop-blur-sm rounded-xl p-6 shadow-lg" data-industry="Multi Industry" data-profile="Enterprise">
+                    <div class="flex justify-between items-start mb-4">
+                        <a href="https://tgroup.com.br" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition-colors">T-Group (Confi)</a>
+                        <span class="industry-badge bg-blue-100 text-blue-800 rounded-full">Multi Industry</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-3">Consumer behavior and anti-fraud solutions for retail, financial services, telco and direct sales</p>
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Customer Profile: Enterprise</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openWhatsApp('T-Group (Confi)')" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-1 text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                            </svg>
+                            Vamos conversar?
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="hidden text-center py-12">
+                <div class="text-white/60 text-lg mb-4">🔍</div>
+                <p class="text-white/80 text-lg">Nenhum cliente encontrado</p>
+                <p class="text-white/60 text-sm">Tente ajustar sua busca ou filtros</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-12">
+                <p class="text-xs" style="color: #ebce7a;">Data & AI Hub</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const clientCards = document.querySelectorAll('.client-card');
+        const noResults = document.getElementById('noResults');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        let currentFilter = 'all';
+
+        // Search function
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            clientCards.forEach(card => {
+                const partner = card.querySelector('a').textContent.toLowerCase();
+                const solution = card.querySelector('p').textContent.toLowerCase();
+                const industry = card.dataset.industry.toLowerCase();
+                const profile = card.dataset.profile.toLowerCase();
+
+                const matchesSearch = partner.includes(searchTerm) || 
+                                    solution.includes(searchTerm) || 
+                                    industry.includes(searchTerm) || 
+                                    profile.includes(searchTerm);
+
+                const matchesFilter = currentFilter === 'all' || card.dataset.industry === currentFilter;
+
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        // Filter function
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Update button states
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            performSearch();
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', performSearch);
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                setFilter(e.target.dataset.filter);
+            });
+        });
+
+        // WhatsApp function with specific phone numbers
+        function openWhatsApp(clientName) {
+            const message = encodeURIComponent(`Olá! Gostaria de saber mais sobre ${clientName} e como vocês podem ajudar minha empresa.`);
+            
+            // Phone numbers for each client (formatted correctly for WhatsApp)
+            const phoneNumbers = {
+                'Pipefy': '5511983715057',           
+                'Tractian': '14709543908',           
+                'Sky.One': '5511999122828',          
+                'Mutant': '5511945235284',           
+                'Nuvini': '17867779720',             
+                'Jumpad': '5519981109656',           
+                'eLaw': '5511982600036',             
+                'NSI (eComex)': '5519981678131',     
+                'Softplan': '554898301882',          
+                'Doris': '5511974045255',            
+                'AmadeusAI': '11944466667',        
+                'Portal Telemedicina': '', 
+                'Biofy': '5511976061974',            
+                'Sofya': '17862368892',              
+                'T-Group (Confi)': '5511993301206',
+                
+            };
+            
+            const phoneNumber = phoneNumbers[clientName] || '5511999999999';
+            
+            // Create a simple link that opens in new tab
+            const link = document.createElement('a');
+            link.href = `https://wa.me/${phoneNumber}?text=${message}`;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            
+            // Temporarily add to DOM and click
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            console.log(`Opening WhatsApp for ${clientName}: https://wa.me/${phoneNumber}`);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98e00cbe6794f231',t:'MTc2MDM3MTIyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
